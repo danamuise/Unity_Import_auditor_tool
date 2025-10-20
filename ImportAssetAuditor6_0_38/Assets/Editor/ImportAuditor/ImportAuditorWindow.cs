@@ -1,4 +1,6 @@
 ﻿
+// Pipeline-import auditor tool prototype
+// 10.19.25
 
 #if UNITY_EDITOR
 using System;
