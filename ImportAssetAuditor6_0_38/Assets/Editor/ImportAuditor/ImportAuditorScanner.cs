@@ -1,19 +1,29 @@
-﻿
-
-#if UNITY_EDITOR
+﻿#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
 
+/** 
+ * Everything in this namespace belongs to the Asset Import Audit tool.
+ * This file focuses on scanning and fixing assets to match custom profiles.
+ */
 namespace ImportAuditor
 {
+    /** 
+     * The main static class that holds all scanning and fixing helpers.
+     * Think of this as the toolbox for the Auditor window and UI.
+     */
     public static class ImportAuditorScanner
     {
-        // Type helpers
+        /** 
+         * Turn a simple "file type" choice (PNG/FBX/etc.) into a Unity search filter string.
+         * Used when we ask Unity to find assets by type.
+         */
         public static string TypeFilterFor(AssetCriteria.FileTypeOptions t)
         {
+            Debug.Log("ImportAuditorScanner.TypeFilterFor() called");
             switch (t)
             {
                 case AssetCriteria.FileTypeOptions.PNG: return "t:Texture2D";
@@ -27,8 +37,13 @@ namespace ImportAuditor
             }
         }
 
+        /** 
+         * Give back the usual file extension for a chosen file type.
+         * This helps when the Unity "type" search isn’t enough or too broad.
+         */
         public static string ExtFor(AssetCriteria.FileTypeOptions t)
         {
+            Debug.Log("ImportAuditorScanner.ExtFor() called");
             switch (t)
             {
                 case AssetCriteria.FileTypeOptions.PNG: return "png";
@@ -42,8 +57,13 @@ namespace ImportAuditor
             }
         }
 
+        /** 
+         * Check if a single asset path actually matches the file type we’re looking for.
+         * Uses both Unity’s idea of the asset type and the file’s extension where needed.
+         */
         public static bool AssetPathMatchesType(string path, AssetCriteria.FileTypeOptions wantType)
         {
+            Debug.Log("ImportAuditorScanner.AssetPathMatchesType() called");
             if (string.IsNullOrEmpty(path) || AssetDatabase.IsValidFolder(path))
                 return false;
 
@@ -83,9 +103,13 @@ namespace ImportAuditor
             }
         }
 
-        // Search helpers
+        /** 
+         * Look inside a folder and tell if it contains at least one asset of the wanted type.
+         * Uses both Unity’s search and a manual fallback check by extension and type.
+         */
         public static bool FolderContainsType(string folderPath, AssetCriteria.FileTypeOptions wantType)
         {
+            Debug.Log("ImportAuditorScanner.FolderContainsType() called");
             if (string.IsNullOrEmpty(folderPath)) return false;
 
             string tf = TypeFilterFor(wantType);
@@ -122,8 +146,13 @@ namespace ImportAuditor
             return false;
         }
 
+        /** 
+         * Check the current Unity selection (files and folders) to see if it includes at least one asset of the wanted type.
+         * Useful for enabling/disabling buttons in the UI based on what the user selected.
+         */
         public static bool SelectionContainsType(AssetCriteria.FileTypeOptions wantType)
         {
+            Debug.Log("ImportAuditorScanner.SelectionContainsType() called");
             var guids = Selection.assetGUIDs;
             if (guids == null || guids.Length == 0) return false;
 
@@ -146,8 +175,13 @@ namespace ImportAuditor
             return false;
         }
 
+        /** 
+         * Given a list of explicit paths, say whether any of them match a chosen file type.
+         * Another helper for filtering what to scan/fix.
+         */
         public static bool PathsContainType(IEnumerable<string> paths, AssetCriteria.FileTypeOptions wantType)
         {
+            Debug.Log("ImportAuditorScanner.PathsContainType() called");
             if (paths == null) return false;
             foreach (var p in paths)
             {
@@ -159,9 +193,13 @@ namespace ImportAuditor
             return false;
         }
 
-        // Naming scan & fix
+        /** 
+         * SCAN: Check names of assets against a simple prefix and/or suffix rule.
+         * Writes human-readable messages into the provided logger action.
+         */
         public static void ScanByPrefixSuffix(IEnumerable<string> assetPaths, string prefix, string suffix, Action<string> logger)
         {
+            Debug.Log("ImportAuditorScanner.ScanByPrefixSuffix() called");
             prefix ??= string.Empty;
             suffix ??= string.Empty;
 
@@ -178,8 +216,13 @@ namespace ImportAuditor
             }
         }
 
+        /** 
+         * FIX: Rename files to match a given prefix and/or suffix.
+         * Only touches the name (not folders) and reports what changed.
+         */
         public static void FixByPrefixSuffix(IEnumerable<string> assetPaths, string prefix, string suffix, Action<string> logger)
         {
+            Debug.Log("ImportAuditorScanner.FixByPrefixSuffix() called");
             prefix ??= string.Empty;
             suffix ??= string.Empty;
 
@@ -222,10 +265,13 @@ namespace ImportAuditor
             logger?.Invoke($"Fix complete. Fixed {fixedCount} file(s).");
         }
 
-        // Enumerators
-        // Enumerate assets from the current Unity selection that match the file type.
+        /** 
+         * Enumerate assets from the current Unity selection that match the wanted type.
+         * This returns unique file paths, skipping duplicates.
+         */
         public static IEnumerable<string> EnumerateAssetsFromUnitySelection(AssetCriteria.FileTypeOptions wantType)
         {
+            Debug.Log("ImportAuditorScanner.EnumerateAssetsFromUnitySelection() called");
             var set = new HashSet<string>(StringComparer.Ordinal);
             var guids = Selection.assetGUIDs;
             if (guids == null) yield break;
@@ -248,9 +294,13 @@ namespace ImportAuditor
             }
         }
 
-        // Enumerate assets explicitly from user-checked paths.
+        /** 
+         * Enumerate assets from a list of specific paths (for example, items the user checked in a tree view).
+         * Only returns items that match the wanted type.
+         */
         public static IEnumerable<string> EnumerateAssetsFromPaths(IEnumerable<string> paths, AssetCriteria.FileTypeOptions wantType)
         {
+            Debug.Log("ImportAuditorScanner.EnumerateAssetsFromPaths() called");
             var set = new HashSet<string>(StringComparer.Ordinal);
             if (paths == null) yield break;
 
@@ -263,9 +313,13 @@ namespace ImportAuditor
             }
         }
 
-        // Helper: Enumerate all assets inside a folder matching the desired file type.
+        /** 
+         * Helper that looks through all assets inside a single folder and returns
+         * only those that match the wanted type.
+         */
         private static IEnumerable<string> EnumerateAssetsInFolder(string folderPath, AssetCriteria.FileTypeOptions wantType)
         {
+            Debug.Log("ImportAuditorScanner.EnumerateAssetsInFolder() called");
             string tf = TypeFilterFor(wantType);
             string[] hits = !string.IsNullOrEmpty(tf)
                 ? AssetDatabase.FindAssets(tf, new[] { folderPath })
@@ -284,9 +338,14 @@ namespace ImportAuditor
         //        PNG Import Settings Scan + Fix  (Default/Android/iOS)
         // ============================================================
 
-        // Read effective iOS platform settings; prefer whichever key is overridden
+        /** 
+         * Read the current iOS-related settings for a texture.
+         * Unity has two keys ("iOS" and "iPhone"); we return whichever is active,
+         * or fall back to the default settings if neither is overridden.
+         */
         private static (bool overridden, int max, int cq, string key) ReadIos(TextureImporter importer)
         {
+            Debug.Log("ImportAuditorScanner.ReadIos() called");
             var psIOS = importer.GetPlatformTextureSettings("iOS");
             var psIPhone = importer.GetPlatformTextureSettings("iPhone");
 
@@ -297,9 +356,13 @@ namespace ImportAuditor
             return (false, importer.maxTextureSize, 0, "default");
         }
 
-        // Write BOTH iOS keys consistently
+        /** 
+         * Write iOS platform settings in a consistent way to BOTH "iOS" and "iPhone".
+         * Returns true if any change was made so we know whether to reimport.
+         */
         private static bool WriteIos(TextureImporter importer, bool enable, int max, int cq)
         {
+            Debug.Log("ImportAuditorScanner.WriteIos() called");
             bool changed = false;
 
             var psIOS = importer.GetPlatformTextureSettings("iOS");
@@ -325,9 +388,13 @@ namespace ImportAuditor
             return changed;
         }
 
-        // SCAN
+        /** 
+         * SCAN: Look at a list of PNG files and compare their import settings to your chosen profile.
+         * Writes a PASS or FAIL line for each file, so you know what needs fixing.
+         */
         public static void ScanPngImportSettings(IEnumerable<string> assetPaths, AssetCriteria profile, Action<string> logger)
         {
+            Debug.Log("ImportAuditorScanner.ScanPngImportSettings() called");
             if (assetPaths == null) return;
 
             foreach (var path in assetPaths)
@@ -404,9 +471,13 @@ namespace ImportAuditor
             }
         }
 
-        // FIX
+        /** 
+         * FIX: For a list of PNG files, change their import settings to match your profile.
+         * Reimports only when something actually changes, and reports what it did.
+         */
         public static void FixPngImportSettings(IEnumerable<string> assetPaths, AssetCriteria profile, Action<string> logger)
         {
+            Debug.Log("ImportAuditorScanner.FixPngImportSettings() called");
             if (assetPaths == null) return;
             int changed = 0;
 
@@ -483,11 +554,13 @@ namespace ImportAuditor
         }
 
 
-        // Helpers for quality/compression mapping
-
-        // Map Android/iOS PngQuality (Fast/Normal/Best) to compressionQuality (0..100)
+        /** 
+         * Convert a simple "Fast / Normal / Best" quality choice into Unity’s 0..100 value.
+         * Used for Android/iOS platform quality.
+         */
         private static int PlatformQualityToCQ(AssetCriteria.PngQuality q)
         {
+            Debug.Log("ImportAuditorScanner.PlatformQualityToCQ() called");
             switch (q)
             {
                 case AssetCriteria.PngQuality.Fast: return 0;
@@ -496,9 +569,13 @@ namespace ImportAuditor
             }
         }
 
-        // Map DefaultCompression to TextureImporterCompression (Default section)
+        /** 
+         * Convert a "Default compression" option into Unity’s TextureImporterCompression enum.
+         * This controls the base (non-platform-override) compression setting.
+         */
         private static TextureImporterCompression DefaultCompressionToImporter(AssetCriteria.DefaultCompression q)
         {
+            Debug.Log("ImportAuditorScanner.DefaultCompressionToImporter() called");
             switch (q)
             {
                 case AssetCriteria.DefaultCompression.None: return TextureImporterCompression.Uncompressed;

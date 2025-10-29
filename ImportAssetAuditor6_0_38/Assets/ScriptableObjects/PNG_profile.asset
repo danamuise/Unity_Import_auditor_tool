@@ -17,11 +17,11 @@ MonoBehaviour:
   suffix: _texture
   platformOverride: 0
   pngMaxSize: 2048
-  pngDefaultMaxSize: 1024
-  pngDefaultQuality: 2
+  pngDefaultMaxSize: 32
+  pngDefaultQuality: 0
   pngAndroidOverrideEnabled: 1
-  pngAndroidMaxSize: 1024
-  pngAndroidQuality: 2
+  pngAndroidMaxSize: 256
+  pngAndroidQuality: 1
   pngIosOverrideEnabled: 1
-  pngIosMaxSize: 512
-  pngIosQuality: 0
+  pngIosMaxSize: 1024
+  pngIosQuality: 1

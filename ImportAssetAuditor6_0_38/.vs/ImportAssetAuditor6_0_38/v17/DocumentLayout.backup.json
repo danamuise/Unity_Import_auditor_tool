@@ -3,8 +3,12 @@
   "WorkspaceRootPath": "C:\\Users\\danam\\ImportAssetAuditor6_0_38\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{212A148D-9147-EED6-4289-0B7DEBEF9927}|Assembly-CSharp-Editor.csproj|c:\\users\\danam\\importassetauditor6_0_38\\assets\\editor\\assetcriteriaeditor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{212A148D-9147-EED6-4289-0B7DEBEF9927}|Assembly-CSharp-Editor.csproj|solutionrelative:assets\\editor\\assetcriteriaeditor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{43D415C5-D639-1ABE-D442-553F2E3531C8}|Assembly-CSharp.csproj|c:\\users\\danam\\importassetauditor6_0_38\\assets\\scriptableobjects\\assetcriteria.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{43D415C5-D639-1ABE-D442-553F2E3531C8}|Assembly-CSharp.csproj|solutionrelative:assets\\scriptableobjects\\assetcriteria.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\danam\\ImportAssetAuditor6_0_38\\Assets\\Editor\\AssetCriteriaEditor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Editor\\AssetCriteriaEditor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\danam\\ImportAssetAuditor6_0_38\\Assets\\Editor\\ImportAuditorWindow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -27,19 +31,30 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "AssetCriteriaEditor.cs",
-              "DocumentMoniker": "C:\\Users\\danam\\ImportAssetAuditor6_0_38\\Assets\\Editor\\AssetCriteriaEditor.cs",
-              "RelativeDocumentMoniker": "Assets\\Editor\\AssetCriteriaEditor.cs",
-              "ToolTip": "C:\\Users\\danam\\ImportAssetAuditor6_0_38\\Assets\\Editor\\AssetCriteriaEditor.cs",
-              "RelativeToolTip": "Assets\\Editor\\AssetCriteriaEditor.cs",
-              "ViewState": "AgIAAEUAAAAAAAAAAAAIwHcAAABfAAAAAAAAAA==",
+              "Title": "AssetCriteria.cs",
+              "DocumentMoniker": "C:\\Users\\danam\\ImportAssetAuditor6_0_38\\Assets\\ScriptableObjects\\AssetCriteria.cs",
+              "RelativeDocumentMoniker": "Assets\\ScriptableObjects\\AssetCriteria.cs",
+              "ToolTip": "C:\\Users\\danam\\ImportAssetAuditor6_0_38\\Assets\\ScriptableObjects\\AssetCriteria.cs",
+              "RelativeToolTip": "Assets\\ScriptableObjects\\AssetCriteria.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAAAIwFgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-20T15:36:34.727Z",
+              "WhenOpened": "2025-10-20T15:44:21.473Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "AssetCriteriaEditor.cs",
+              "DocumentMoniker": "C:\\Users\\danam\\ImportAssetAuditor6_0_38\\Assets\\Editor\\AssetCriteriaEditor.cs",
+              "RelativeDocumentMoniker": "Assets\\Editor\\AssetCriteriaEditor.cs",
+              "ToolTip": "C:\\Users\\danam\\ImportAssetAuditor6_0_38\\Assets\\Editor\\AssetCriteriaEditor.cs",
+              "RelativeToolTip": "Assets\\Editor\\AssetCriteriaEditor.cs",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-20T15:36:34.727Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "ImportAuditorWindow.cs",
               "DocumentMoniker": "C:\\Users\\danam\\ImportAssetAuditor6_0_38\\Assets\\Editor\\ImportAuditorWindow.cs",
               "RelativeDocumentMoniker": "Assets\\Editor\\ImportAuditorWindow.cs",
@@ -51,7 +66,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "ImportAuditorScanner.cs",
               "DocumentMoniker": "C:\\Users\\danam\\ImportAssetAuditor6_0_38\\Assets\\Editor\\ImportAuditorScanner.cs",
               "RelativeDocumentMoniker": "Assets\\Editor\\ImportAuditorScanner.cs",
